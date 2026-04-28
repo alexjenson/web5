@@ -233,6 +233,91 @@ function escHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+/* ── Auto Apply Tab ──────────────────────────────────────────────────────── */
+let pollInterval = null;
+
+function initAutoApply() {
+  const scoreSlider = document.getElementById('auto-score');
+  const scoreVal = document.getElementById('auto-score-val');
+  scoreSlider.addEventListener('input', () => { scoreVal.textContent = scoreSlider.value; });
+
+  document.getElementById('auto-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const body = {
+      platform:        document.getElementById('auto-platform').value,
+      keywords:        document.getElementById('auto-keywords').value.trim(),
+      location:        document.getElementById('auto-location').value.trim(),
+      maxApplications: document.getElementById('auto-max').value,
+      minScore:        document.getElementById('auto-score').value,
+      email:           document.getElementById('auto-email').value.trim(),
+      password:        document.getElementById('auto-password').value,
+    };
+
+    try {
+      const res = await fetch('/api/auto-apply/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) { alert(data.error || 'Failed to start'); return; }
+
+      document.getElementById('auto-results-card').hidden = false;
+      document.getElementById('auto-start-btn').disabled = true;
+      document.getElementById('auto-start-btn').textContent = '⚡ Running…';
+      document.getElementById('auto-stop-btn').hidden = false;
+      document.getElementById('log-status').textContent = 'Running…';
+      document.getElementById('log-status').className = 'log-status';
+
+      pollInterval = setInterval(pollStatus, 2000);
+    } catch (err) {
+      alert('Network error: ' + err.message);
+    }
+  });
+
+  document.getElementById('auto-stop-btn').addEventListener('click', async () => {
+    await fetch('/api/auto-apply/stop', { method: 'POST' });
+    document.getElementById('auto-stop-btn').textContent = '⏹ Stopping…';
+  });
+}
+
+async function pollStatus() {
+  try {
+    const res = await fetch('/api/auto-apply/status');
+    const data = await res.json();
+
+    document.getElementById('stat-applied').textContent  = data.applied;
+    document.getElementById('stat-skipped').textContent  = data.skipped;
+    document.getElementById('stat-errors').textContent   = data.errors;
+    document.getElementById('stat-total').textContent    = data.total;
+
+    renderLogs(data.logs);
+
+    if (!data.running) {
+      clearInterval(pollInterval);
+      pollInterval = null;
+      document.getElementById('auto-start-btn').disabled = false;
+      document.getElementById('auto-start-btn').textContent = '⚡ Start Auto Apply';
+      document.getElementById('auto-stop-btn').hidden = true;
+      document.getElementById('auto-stop-btn').textContent = '⏹ Stop';
+      const statusEl = document.getElementById('log-status');
+      statusEl.textContent = `Done — ${data.applied} applied`;
+      statusEl.className = 'log-status log-status--done';
+
+      if (data.applied > 0) updateTrackerBadge();
+    }
+  } catch {}
+}
+
+function renderLogs(logs) {
+  const win = document.getElementById('log-window');
+  win.innerHTML = logs.map(entry => {
+    const time = new Date(entry.time).toLocaleTimeString();
+    return `<span class="log-entry log-entry--${entry.level}"><span class="log-time">${time}</span>${escHtml(entry.msg)}</span>`;
+  }).join('\n');
+  win.scrollTop = win.scrollHeight;
+}
+
 /* ── Boot ────────────────────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
   initTabs();
@@ -240,5 +325,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initMatchForm();
   initLetterForm();
   initTracker();
+  initAutoApply();
   updateTrackerBadge();
 });

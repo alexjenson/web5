@@ -28,6 +28,7 @@
         Applications
         <span class="tab-badge" id="tracker-count" hidden>0</span>
       </button>
+      <button class="tab-btn tab-btn--auto" data-tab="auto" role="tab" aria-selected="false">Auto Apply</button>
     </nav>
 
     <!-- Profile Tab -->
@@ -222,6 +223,86 @@
       </div>
     </section>
   </div>
+
+    <!-- Auto Apply Tab -->
+    <section class="tab-panel" id="tab-auto" role="tabpanel" hidden>
+      <div class="card auto-hero">
+        <div class="auto-hero-icon">&#9889;</div>
+        <div>
+          <h2 class="card-title">Auto Apply</h2>
+          <p class="card-desc">Configure your search below. The bot will find matching jobs on LinkedIn or Indeed and submit Easy Apply applications on your behalf.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Configuration</h3>
+        <form id="auto-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="auto-platform">Platform</label>
+              <select id="auto-platform">
+                <option value="linkedin">LinkedIn (Easy Apply)</option>
+                <option value="indeed">Indeed (Easy Apply)</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="auto-keywords">Job Keywords</label>
+              <input type="text" id="auto-keywords" placeholder="e.g. UI UX Designer" value="UI UX Designer" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="auto-location">Location</label>
+              <input type="text" id="auto-location" placeholder="e.g. Greece, Remote" value="Greece" />
+            </div>
+            <div class="form-group">
+              <label for="auto-max">Max Applications</label>
+              <input type="number" id="auto-max" min="1" max="20" value="5" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="auto-score">Min Match Score: <strong id="auto-score-val">50</strong>%</label>
+              <input type="range" id="auto-score" min="10" max="90" value="50" class="range-input" />
+            </div>
+          </div>
+
+          <div class="credentials-box">
+            <h4 class="cred-title">Account Credentials <span class="cred-note">(used only for this session, never stored)</span></h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="auto-email">Email</label>
+                <input type="email" id="auto-email" placeholder="your@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="auto-password">Password</label>
+                <input type="password" id="auto-password" placeholder="••••••••" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="auto-actions">
+            <button type="submit" class="btn btn-auto" id="auto-start-btn">&#9889; Start Auto Apply</button>
+            <button type="button" class="btn btn-danger-solid" id="auto-stop-btn" hidden>&#9632; Stop</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" id="auto-results-card" hidden>
+        <div class="auto-stats-row" id="auto-stats">
+          <div class="stat-box stat-applied"><span class="stat-num" id="stat-applied">0</span><span class="stat-lbl">Applied</span></div>
+          <div class="stat-box stat-skipped"><span class="stat-num" id="stat-skipped">0</span><span class="stat-lbl">Skipped</span></div>
+          <div class="stat-box stat-errors"><span class="stat-num" id="stat-errors">0</span><span class="stat-lbl">Errors</span></div>
+          <div class="stat-box stat-total"><span class="stat-num" id="stat-total">0</span><span class="stat-lbl">Found</span></div>
+        </div>
+        <div class="log-header">
+          <span class="log-title">Live Log</span>
+          <span class="log-status" id="log-status">Running…</span>
+        </div>
+        <div class="log-window" id="log-window"></div>
+      </div>
+    </section>
 
   <script src="/js/cv-data.js"></script>
   <script src="/js/job-matcher.js"></script>
