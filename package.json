@@ -1,0 +1,12 @@
+{
+  "name": "cv-job-application",
+  "version": "1.0.0",
+  "description": "Job application web app for Amrit Raju — match jobs, generate cover letters, track applications",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

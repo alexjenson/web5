@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amrit Raju — Job Application Hub</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <span class="brand-initials">AR</span>
+          <div>
+            <div class="brand-name">Amrit Raju</div>
+            <div class="brand-subtitle">Job Application Hub</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="profile" role="tab" aria-selected="true">Profile</button>
+      <button class="tab-btn" data-tab="match" role="tab" aria-selected="false">Job Match</button>
+      <button class="tab-btn" data-tab="letter" role="tab" aria-selected="false">Cover Letter</button>
+      <button class="tab-btn" data-tab="tracker" role="tab" aria-selected="false">
+        Applications
+        <span class="tab-badge" id="tracker-count" hidden>0</span>
+      </button>
+    </nav>
+
+    <!-- Profile Tab -->
+    <section class="tab-panel active" id="tab-profile" role="tabpanel">
+      <div class="profile-hero">
+        <div class="profile-avatar">AR</div>
+        <div class="profile-hero-info">
+          <h1 id="cv-name"></h1>
+          <p id="cv-title" class="profile-title"></p>
+          <div class="profile-contacts" id="cv-contacts"></div>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="card">
+          <h2 class="card-title">About Me</h2>
+          <p id="cv-about" class="about-text"></p>
+          <div class="skills-list" id="cv-skills"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Tools &amp; Software</h2>
+          <div class="tools-list" id="cv-tools"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Experience</h2>
+        <div class="timeline" id="cv-experience"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Education</h2>
+        <div class="timeline" id="cv-education"></div>
+      </div>
+    </section>
+
+    <!-- Job Match Tab -->
+    <section class="tab-panel" id="tab-match" role="tabpanel" hidden>
+      <div class="card">
+        <h2 class="card-title">Paste a Job Description</h2>
+        <p class="card-desc">Find out how well the role matches your profile and get tips to tailor your application.</p>
+        <form id="match-form">
+          <div class="form-group">
+            <label for="match-jd">Job Description</label>
+            <textarea id="match-jd" rows="10" placeholder="Paste the full job description here…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Analyse Match</button>
+        </form>
+      </div>
+
+      <div id="match-results" hidden>
+        <div class="card score-card">
+          <div class="score-display">
+            <div class="score-circle">
+              <span class="score-number" id="match-score">0</span>
+              <span class="score-pct">%</span>
+            </div>
+            <div class="score-meta">
+              <div class="score-grade" id="match-grade">—</div>
+              <div class="score-label">Match Score</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="match-grid">
+          <div class="card match-col">
+            <h3 class="card-title card-title--green">Matched Skills</h3>
+            <ul class="keyword-list" id="match-matched"></ul>
+          </div>
+          <div class="card match-col">
+            <h3 class="card-title card-title--amber">Skills to Highlight</h3>
+            <ul class="keyword-list keyword-list--amber" id="match-missing"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Top Tips</h3>
+          <ol class="tips-list" id="match-tips"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cover Letter Tab -->
+    <section class="tab-panel" id="tab-letter" role="tabpanel" hidden>
+      <div class="card">
+        <h2 class="card-title">Generate Cover Letter</h2>
+        <p class="card-desc">Fill in the details below and get a personalised letter ready to send.</p>
+        <form id="letter-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="letter-company">Company Name</label>
+              <input type="text" id="letter-company" placeholder="e.g. Acme Studio" required />
+            </div>
+            <div class="form-group">
+              <label for="letter-role">Job Title</label>
+              <input type="text" id="letter-role" placeholder="e.g. UI/UX Designer" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="letter-jd">Job Description <span class="label-opt">(optional — improves relevance)</span></label>
+            <textarea id="letter-jd" rows="6" placeholder="Paste the job description to tailor the letter…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Generate Letter</button>
+        </form>
+      </div>
+
+      <div id="letter-output" hidden>
+        <div class="card">
+          <div class="letter-toolbar">
+            <h3 class="card-title">Your Cover Letter</h3>
+            <button class="btn btn-ghost" id="copy-btn">Copy</button>
+          </div>
+          <pre class="letter-text" id="letter-text"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Applications Tracker Tab -->
+    <section class="tab-panel" id="tab-tracker" role="tabpanel" hidden>
+      <div class="card">
+        <h2 class="card-title">Add Application</h2>
+        <form id="tracker-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="t-company">Company</label>
+              <input type="text" id="t-company" placeholder="Company name" required />
+            </div>
+            <div class="form-group">
+              <label for="t-role">Role</label>
+              <input type="text" id="t-role" placeholder="Job title" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="t-url">Job URL</label>
+              <input type="url" id="t-url" placeholder="https://…" />
+            </div>
+            <div class="form-group">
+              <label for="t-date">Applied Date</label>
+              <input type="date" id="t-date" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="t-status">Status</label>
+              <select id="t-status">
+                <option value="Saved">Saved</option>
+                <option value="Applied" selected>Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="t-notes">Notes</label>
+              <input type="text" id="t-notes" placeholder="Any notes…" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Application</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="tracker-header">
+          <h2 class="card-title">Applications</h2>
+          <div class="filter-row">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="Saved">Saved</button>
+            <button class="filter-btn" data-filter="Applied">Applied</button>
+            <button class="filter-btn" data-filter="Interview">Interview</button>
+            <button class="filter-btn" data-filter="Offer">Offer</button>
+            <button class="filter-btn" data-filter="Rejected">Rejected</button>
+          </div>
+        </div>
+        <div id="tracker-empty" class="empty-state">No applications yet. Add your first one above.</div>
+        <div id="tracker-table-wrap" hidden>
+          <table class="tracker-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tracker-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/cv-data.js"></script>
+  <script src="/js/job-matcher.js"></script>
+  <script src="/js/cover-letter.js"></script>
+  <script src="/js/tracker.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
