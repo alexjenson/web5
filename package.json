@@ -1,0 +1,12 @@
+{
+  "name": "instagram-reel-growth",
+  "version": "1.0.0",
+  "description": "Instagram Reel Growth Algorithm - scoring, strategy, and analytics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
