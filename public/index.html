@@ -21,14 +21,22 @@
     </header>
 
     <nav class="tab-nav" role="tablist">
-      <button class="tab-btn active" data-tab="profile" role="tab" aria-selected="true">Profile</button>
-      <button class="tab-btn" data-tab="match" role="tab" aria-selected="false">Job Match</button>
-      <button class="tab-btn" data-tab="letter" role="tab" aria-selected="false">Cover Letter</button>
+      <button class="tab-btn active" data-tab="profile" role="tab" aria-selected="true">
+        <span class="tab-icon">👤</span>Profile
+      </button>
+      <button class="tab-btn" data-tab="match" role="tab" aria-selected="false">
+        <span class="tab-icon">🔍</span>Match
+      </button>
+      <button class="tab-btn" data-tab="letter" role="tab" aria-selected="false">
+        <span class="tab-icon">✉️</span>Letter
+      </button>
       <button class="tab-btn" data-tab="tracker" role="tab" aria-selected="false">
-        Applications
+        <span class="tab-icon">📋</span>Jobs
         <span class="tab-badge" id="tracker-count" hidden>0</span>
       </button>
-      <button class="tab-btn tab-btn--auto" data-tab="auto" role="tab" aria-selected="false">Auto Apply</button>
+      <button class="tab-btn tab-btn--auto" data-tab="auto" role="tab" aria-selected="false">
+        <span class="tab-icon">⚡</span>Auto
+      </button>
     </nav>
 
     <!-- Profile Tab -->
