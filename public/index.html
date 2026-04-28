@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Instagram Reel Growth Algorithm</title>
+  <title>amrit.brands — Reel Growth Dashboard</title>
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
@@ -11,16 +11,22 @@
 
   <!-- Header -->
   <header class="header">
-    <div class="logo-badge"><div class="logo-inner"><span>📱 ReelGrowth</span></div></div>
-    <h1>Instagram Reel Growth Algorithm</h1>
-    <p>Score your reel, plan your strategy, and track your performance</p>
+    <div class="logo-badge"><div class="logo-inner"><span>📱 amrit.brands</span></div></div>
+    <h1>Reel Growth Dashboard</h1>
+    <p>Your personal Instagram Reels engine — score, strategize, track, and grow</p>
+    <div class="profile-chip">
+      <span class="profile-dot"></span>
+      <a href="https://www.instagram.com/amrit.brands" target="_blank" rel="noopener" class="profile-link">@amrit.brands</a>
+      <span class="profile-stage">· Starting Stage (0–1K)</span>
+    </div>
   </header>
 
   <!-- Tabs -->
   <div class="tabs">
-    <button class="tab-btn active" data-tab="tab-score">🎬 Score My Reel</button>
-    <button class="tab-btn" data-tab="tab-strategy">📅 Posting Strategy</button>
+    <button class="tab-btn active" data-tab="tab-score">🎬 Score Reel</button>
+    <button class="tab-btn" data-tab="tab-strategy">📅 Strategy</button>
     <button class="tab-btn" data-tab="tab-analytics">📊 Analytics</button>
+    <button class="tab-btn" data-tab="tab-roadmap">🗺️ Roadmap</button>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════════════ -->
@@ -223,7 +229,7 @@
 
         <div class="form-group">
           <label>Your Niche <span class="sublabel">— e.g. fitness, food, fashion, business, travel</span></label>
-          <input type="text" id="niche-input" placeholder="e.g. fitness" />
+          <input type="text" id="niche-input" placeholder="e.g. fitness" value="brands business" />
         </div>
 
         <div class="form-group">
@@ -295,6 +301,40 @@
     </form>
 
     <div id="analytics-result" class="hidden"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <!-- TAB 4: Growth Roadmap -->
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <div id="tab-roadmap" class="tab-panel">
+
+    <!-- Bio Optimizer -->
+    <div class="card">
+      <h2>✏️ Profile Bio Optimizer</h2>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1rem">Your bio has 3 seconds to convert a profile visitor into a follower. Use this structure:</p>
+      <div id="bio-template-output"></div>
+    </div>
+
+    <!-- Reel Ideas -->
+    <div class="card">
+      <h2>💡 Top 10 Reel Ideas for amrit.brands</h2>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1rem">Proven content formats for business/brand accounts. Click any hook to copy it.</p>
+      <div id="reel-ideas-output"></div>
+    </div>
+
+    <!-- 90-Day Roadmap -->
+    <div class="card">
+      <h2>🗺️ 90-Day Growth Roadmap</h2>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.2rem">Personalized plan for <strong>@amrit.brands</strong> to go from 0 → 1,000 followers in 90 days.</p>
+      <div id="roadmap-phases-output"></div>
+    </div>
+
+    <!-- Weekly Schedule -->
+    <div class="card">
+      <h2>📅 Recommended Weekly Schedule</h2>
+      <div id="weekly-schedule-output"></div>
+    </div>
+
   </div>
 
 </div>

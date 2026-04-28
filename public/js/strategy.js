@@ -44,11 +44,18 @@ const HASHTAG_TEMPLATES = {
     branded: ['#beautyhacks', '#makeupcheck'],
   },
   business: {
-    micro:   ['#smallbusinesstips2025', '#entrepreneurmindset', '#sidehustleideas', '#businessgrowth101'],
-    niche:   ['#smallbusiness', '#entrepreneur', '#businesstips', '#startuplife'],
-    mid:     ['#business', '#marketing', '#money', '#success'],
-    broad:   ['#motivation', '#hustle', '#mindset'],
-    branded: ['#businesstok', '#growthhacks'],
+    micro:   ['#smallbusinesstips2025', '#entrepreneurmindset', '#sidehustleideas', '#businessgrowth101', '#brandbuildingtips', '#startupfounder2025', '#onlinebusiness101', '#creatoreconomy2025'],
+    niche:   ['#smallbusiness', '#entrepreneur', '#businesstips', '#startuplife', '#brandstrategy', '#digitalmarketing', '#contentmarketing', '#personalbrand'],
+    mid:     ['#business', '#marketing', '#branding', '#entrepreneurship', '#socialmediamarketing', '#instagramgrowth'],
+    broad:   ['#motivation', '#hustle', '#mindset', '#success'],
+    branded: ['#businesstok', '#growthhacks', '#amritbrands', '#brandbuilder'],
+  },
+  brands: {
+    micro:   ['#smallbusinesstips2025', '#entrepreneurmindset', '#sidehustleideas', '#businessgrowth101', '#brandbuildingtips', '#startupfounder2025', '#onlinebusiness101', '#creatoreconomy2025'],
+    niche:   ['#smallbusiness', '#entrepreneur', '#businesstips', '#startuplife', '#brandstrategy', '#digitalmarketing', '#contentmarketing', '#personalbrand'],
+    mid:     ['#business', '#marketing', '#branding', '#entrepreneurship', '#socialmediamarketing', '#instagramgrowth'],
+    broad:   ['#motivation', '#hustle', '#mindset', '#success'],
+    branded: ['#businesstok', '#growthhacks', '#amritbrands', '#brandbuilder'],
   },
   travel: {
     micro:   ['#hiddentravelgems', '#solotravel2025', '#budgettraveltips', '#travelinspo2025'],
@@ -81,8 +88,9 @@ const HASHTAG_TEMPLATES = {
 };
 
 function getNicheKey(niche) {
-  if (!niche) return 'general';
+  if (!niche) return 'business';
   const lower = niche.toLowerCase();
+  if (lower.includes('brand') || lower.includes('business') || lower.includes('marketing') || lower.includes('entrepreneur')) return 'business';
   const keys = Object.keys(HASHTAG_TEMPLATES);
   return keys.find(k => lower.includes(k)) || 'general';
 }
@@ -134,4 +142,99 @@ const AUDIO_TIPS = [
   { icon: '📈', title: 'Remix & Duet Audio',        tip: 'Reusing audio from viral posts gives you a head start — you inherit some of the algorithm momentum from the original post.' },
 ];
 
-window.ReelStrategy = { generateHashtags, getCaptionTemplate, POSTING_SCHEDULE, AUDIO_TIPS };
+const REEL_IDEAS = [
+  { format: 'Mistake List',      hook: '"3 mistakes new brand owners make (I made all of them)"',        why: 'Validates pain points — high saves & shares among aspiring entrepreneurs.' },
+  { format: 'Before / After',    hook: '"I built my brand identity in 7 days — here\'s the transformation"', why: 'Visual contrast drives replays and shares on Reels.' },
+  { format: 'Tool Stack',        hook: '"5 free tools I use to run my entire brand"',                     why: 'High saves — people bookmark resource lists.' },
+  { format: 'Myth Busting',      hook: '"You don\'t need a big budget to build a brand (here\'s proof)"', why: 'Debate-starter — drives comments from both sides.' },
+  { format: 'Day in My Life',    hook: '"A day in my life building amrit.brands from scratch"',           why: 'Personal content builds trust and follow-through.' },
+  { format: 'Step-by-Step',      hook: '"How to launch a brand in 30 days (the exact roadmap)"',         why: 'Tutorial format = maximum saves, saves = algorithm gold.' },
+  { format: 'Number List',       hook: '"7 things I wish I knew before starting my brand"',              why: 'Lists are scannable, predictable — very high completion rate.' },
+  { format: 'Unpopular Opinion', hook: '"Your logo doesn\'t matter as much as you think"',               why: 'Controversy = comment flood. Comments = massive reach.' },
+  { format: 'Results Reveal',    hook: '"I posted every day for 30 days — here\'s what happened"',       why: 'Proof-based content builds authority and credibility fast.' },
+  { format: 'Quick Tip',         hook: '"One brand tip that changed my DM response rate overnight"',     why: 'Short (7–15s) quick tips get replayed and shared as stories.' },
+];
+
+const BIO_TEMPLATE = {
+  line1: '🏷️ [What you do] for [who you help]',
+  line2: '📍 [Unique value or result you deliver]',
+  line3: '👇 [CTA — link, freebie, or DM prompt]',
+  example: {
+    line1: '🏷️ Brand building tips for entrepreneurs',
+    line2: '📍 Helping you go from idea → iconic brand',
+    line3: '👇 DM "START" for a free brand audit',
+  },
+};
+
+const ROADMAP = {
+  phases: [
+    {
+      phase: 1,
+      label: 'Foundation',
+      days: 'Days 1–30',
+      goal: '100 followers · 8 reels posted',
+      color: '#833AB4',
+      milestones: [
+        'Optimize your profile: clear bio, recognizable photo, highlight covers',
+        'Define your niche angle — e.g. "brand building for beginners" not just "business"',
+        'Post your first 8 reels (one every 3–4 days) — prioritize educational format',
+        'Engage 20 min/day: comment genuinely on 15 posts in your niche',
+        'Follow 30–50 niche accounts; many will follow back and boost early reach',
+      ],
+      contentMix: [
+        { type: 'Educate', pct: 70, tip: 'Tips, how-tos, myth-busting' },
+        { type: 'Inspire', pct: 20, tip: 'Story, journey, mindset' },
+        { type: 'Promote', pct: 10, tip: 'What you offer — keep it subtle' },
+      ],
+    },
+    {
+      phase: 2,
+      label: 'Momentum',
+      days: 'Days 31–60',
+      goal: '500 followers · 20 reels posted',
+      color: '#FD1D1D',
+      milestones: [
+        'Review your first 8 reels — find the top 2 by views and make 4 more in that same format',
+        'Increase posting to 4x/week — consistency is the #1 algorithm signal at this stage',
+        'Reach out to 3 similar-size accounts for a collab or shoutout swap',
+        'Start a series (e.g. "Brand Tip #1", "#2"...) — series = repeat viewers = followers',
+        'Add 1 Story per day with a poll or question — Stories boost profile reach',
+      ],
+      contentMix: [
+        { type: 'Educate', pct: 60, tip: 'Double down on your best-performing format' },
+        { type: 'Inspire', pct: 25, tip: 'Behind-the-scenes and personal story' },
+        { type: 'Promote', pct: 15, tip: 'Soft pitch with social proof' },
+      ],
+    },
+    {
+      phase: 3,
+      label: 'Scale',
+      days: 'Days 61–90',
+      goal: '1,000+ followers · 35 reels posted',
+      color: '#FCAF45',
+      milestones: [
+        'Post 5x/week — you now have enough data to know your best days and times',
+        'Reply to every comment within 1 hour of posting — this spikes the algorithm',
+        'Repurpose your top 3 reels with a new hook and slightly updated content',
+        'Test one "controversial" or "unpopular opinion" reel — these often go viral in business niches',
+        'Pin your 3 best-performing reels to your profile top to convert new visitors',
+      ],
+      contentMix: [
+        { type: 'Educate', pct: 50, tip: 'Your best-performing pillar topics' },
+        { type: 'Inspire', pct: 30, tip: 'Milestone content — your journey builds trust' },
+        { type: 'Promote', pct: 20, tip: 'Direct offer now that trust is established' },
+      ],
+    },
+  ],
+  weeklySchedule: [
+    { day: 'Mon', action: 'Plan & script 2 reels for the week' },
+    { day: 'Tue', action: 'Post Reel #1 at 9 AM — educational' },
+    { day: 'Wed', action: 'Engage 20 min in niche + post Story' },
+    { day: 'Thu', action: 'Post Reel #2 at 9 AM — inspirational' },
+    { day: 'Fri', action: 'Analyze this week\'s analytics, plan next week' },
+    { day: 'Sat', action: 'Post Reel #3 (optional) at 10 AM — tips or collab' },
+    { day: 'Sun', action: 'Rest or batch-film content for next week' },
+  ],
+};
+
+window.ReelStrategy = { generateHashtags, getCaptionTemplate, POSTING_SCHEDULE, AUDIO_TIPS, REEL_IDEAS, BIO_TEMPLATE, ROADMAP };

@@ -232,6 +232,82 @@ function renderAnalytics(r) {
   document.getElementById('analytics-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
+// ── TAB 4: Growth Roadmap (auto-renders on load) ───────────────────────────────
+function renderRoadmap() {
+  const { REEL_IDEAS, BIO_TEMPLATE, ROADMAP } = ReelStrategy;
+
+  // Bio template
+  document.getElementById('bio-template-output').innerHTML = `
+    <div class="bio-template">
+      <div class="bio-line"><span class="bio-line-label">Line 1</span><span>${BIO_TEMPLATE.line1}</span></div>
+      <div class="bio-line"><span class="bio-line-label">Line 2</span><span>${BIO_TEMPLATE.line2}</span></div>
+      <div class="bio-line"><span class="bio-line-label">Line 3</span><span>${BIO_TEMPLATE.line3}</span></div>
+    </div>
+    <div class="bio-example">
+      <div class="bio-example-label">Example for @amrit.brands:</div>
+      ${BIO_TEMPLATE.example.line1}<br>${BIO_TEMPLATE.example.line2}<br>${BIO_TEMPLATE.example.line3}
+    </div>`;
+
+  // Reel ideas
+  document.getElementById('reel-ideas-output').innerHTML = `
+    <div class="reel-idea-list">
+      ${REEL_IDEAS.map((idea, i) => `
+        <div class="reel-idea" onclick="navigator.clipboard.writeText(${JSON.stringify(idea.hook)}).then(()=>{this.querySelector('.copy-hint').textContent='✅ Copied!'}).catch(()=>{})">
+          <div class="reel-idea-header">
+            <span class="reel-format">#${i + 1} · ${idea.format}</span>
+          </div>
+          <div class="reel-hook">${idea.hook}</div>
+          <div class="reel-why">${idea.why}</div>
+          <div class="copy-hint">Click to copy hook</div>
+        </div>`).join('')}
+    </div>`;
+
+  // Phase cards
+  document.getElementById('roadmap-phases-output').innerHTML = `
+    <div class="roadmap-phases">
+      ${ROADMAP.phases.map(p => `
+        <div class="phase-card">
+          <div class="phase-header" style="background:${p.color}">
+            <div class="phase-badge" style="background:rgba(255,255,255,0.2);color:#fff">${p.phase}</div>
+            <div class="phase-meta">
+              <div class="phase-label">${p.label}</div>
+              <div class="phase-days">${p.days}</div>
+            </div>
+            <div class="phase-goal">🎯 ${p.goal}</div>
+          </div>
+          <div class="phase-body">
+            <div class="milestone-list">
+              ${p.milestones.map(m => `
+                <div class="milestone">
+                  <span class="milestone-check">✓</span>
+                  <span>${m}</span>
+                </div>`).join('')}
+            </div>
+            <div class="section-title">Content Mix</div>
+            <div class="content-mix">
+              ${p.contentMix.map(c => `
+                <div class="mix-item">
+                  <span class="mix-pct">${c.pct}%</span>${c.type}
+                  <div style="font-size:0.72rem;color:var(--muted)">${c.tip}</div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+
+  // Weekly schedule
+  document.getElementById('weekly-schedule-output').innerHTML = `
+    <div class="weekly-grid">
+      ${ROADMAP.weeklySchedule.map(d => `
+        <div class="week-day">
+          <div class="week-day-name">${d.day}</div>
+          <div class="week-day-action">${d.action}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+renderRoadmap();
+
 // ── Slider value display ───────────────────────────────────────────────────────
 document.querySelectorAll('input[type="range"]').forEach(slider => {
   const display = document.getElementById(slider.id + '-val');
