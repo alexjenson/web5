@@ -16,7 +16,7 @@ window.Tracker = (() => {
   function add(entry) {
     const list = getAll();
     const newEntry = {
-      id: Date.now().toString(),
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2),
       company: entry.company || '',
       role: entry.role || '',
       url: entry.url || '',

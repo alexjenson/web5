@@ -35,8 +35,11 @@ function pickAnswer(label, options) {
   if (l.includes('last name') || l.includes('surname')) return CV_DATA.lastName;
   if (l.includes('full name') || l.includes('your name')) return CV_DATA.fullName;
   if (l.includes('email')) return CV_DATA.email;
-  if (l.includes('phone') || l.includes('mobile') || l.includes('tel')) return CV_DATA.phone;
+  if (l.includes('phone') || l.includes('mobile') || /\btel\b/.test(l)) return CV_DATA.phone;
   if (l.includes('linkedin')) return `linkedin.com/in/${CV_DATA.linkedin}`;
+  // EEO fields checked before 'city' to avoid 'ethnicity'.includes('city') false match
+  if (l.includes('race') || l.includes('ethnicity') || l.includes('veteran') || l.includes('disability')) return 'Prefer not to say';
+  if (l.includes('gender')) return '';
   if (l.includes('city')) return CV_DATA.city;
   if (l.includes('country')) return CV_DATA.country;
   if (l.includes('location') || l.includes('address')) return CV_DATA.location;
@@ -49,8 +52,6 @@ function pickAnswer(label, options) {
   if (l.includes('visa') || l.includes('authoris') || l.includes('authoriz') || l.includes('work permit')) return 'Yes';
   if (l.includes('relocat')) return 'Yes';
   if (l.includes('remote')) return 'Yes';
-  if (l.includes('gender')) return '';
-  if (l.includes('race') || l.includes('ethnicity') || l.includes('veteran') || l.includes('disability')) return 'Prefer not to say';
 
   if (options && options.length > 0) return options[0];
   return '';
@@ -193,4 +194,4 @@ async function fillFormFields(page) {
   return filled;
 }
 
-module.exports = { fillFormFields, CV_DATA, humanDelay };
+module.exports = { fillFormFields, pickAnswer, CV_DATA, humanDelay };
