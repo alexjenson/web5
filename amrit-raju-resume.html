@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amrit Raju – Web & Graphic Designer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .page {
+      background: #fff;
+      width: 900px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      padding: 36px 40px 28px;
+      border-bottom: 1px solid #ddd;
+      gap: 24px;
+    }
+
+    .header img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #bbb;
+      flex-shrink: 0;
+    }
+
+    .header-placeholder {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #c8d8e8;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+    }
+
+    .header-name { flex: 1; }
+    .header-name h1 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #222;
+      text-transform: uppercase;
+    }
+    .header-name p {
+      font-size: 14px;
+      color: #888;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .header-contact {
+      text-align: right;
+      font-size: 13px;
+      color: #555;
+      line-height: 2;
+    }
+    .header-contact a { color: #555; text-decoration: none; }
+    .header-contact a:hover { text-decoration: underline; }
+
+    /* ── Body: two columns ── */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .left, .right {
+      padding: 36px 40px;
+    }
+
+    .left { border-right: 1px solid #ddd; }
+
+    /* ── Section headings ── */
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #222;
+      margin-bottom: 24px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e8e8e8;
+    }
+
+    /* ── Experience ── */
+    .exp-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0 16px;
+      margin-bottom: 28px;
+    }
+
+    .exp-year {
+      font-size: 12px;
+      color: #999;
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+
+    .exp-detail .job-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .exp-detail .company {
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    .exp-detail p, .exp-detail ul {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.65;
+    }
+
+    .exp-detail ul {
+      margin-left: 14px;
+      margin-top: 4px;
+    }
+
+    /* ── Education ── */
+    .edu-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0 16px;
+      margin-bottom: 20px;
+    }
+
+    .edu-year {
+      font-size: 12px;
+      color: #999;
+      padding-top: 2px;
+    }
+
+    .edu-detail .degree {
+      font-size: 13px;
+      font-weight: 700;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .edu-detail .institution {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    /* ── About Me ── */
+    .about-text {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+      margin-bottom: 20px;
+    }
+
+    .skill-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    .skills-subtitle {
+      font-size: 14px;
+      font-weight: 700;
+      color: #333;
+      margin: 14px 0 4px;
+    }
+
+    .skills-sub-detail {
+      font-size: 13px;
+      color: #777;
+    }
+
+    /* ── Personal / Dot ratings ── */
+    .personal-grid {
+      margin-top: 8px;
+    }
+
+    .personal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .personal-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: #aaa;
+      text-transform: uppercase;
+    }
+
+    .dots { display: flex; gap: 5px; }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot.filled  { background: #555; }
+    .dot.half    { background: #bbb; }
+    .dot.empty   { background: #ddd; }
+
+    /* ── Footer divider between Experience and Education ── */
+    .divider { border: none; border-top: 1px solid #ddd; margin: 8px 0 28px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-placeholder">Photo</div>
+
+    <div class="header-name">
+      <h1>Amrit Raju</h1>
+      <p>Web &amp; Graphic Designer</p>
+    </div>
+
+    <div class="header-contact">
+      <div>+30 694 943 6955</div>
+      <div><a href="mailto:rajuamrit00@gmail.com">rajuamrit00@gmail.com</a></div>
+      <div><a href="#">amrit-raju-designer</a></div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- LEFT COLUMN -->
+    <div class="left">
+
+      <!-- EXPERIENCE -->
+      <div class="section-title">Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-year">2022 – 2025</div>
+        <div class="exp-detail">
+          <div class="job-title">Web &amp; UI/UX Designer</div>
+          <div class="company">Darkhorse</div>
+          <p>As the designer hired at Darkhorse, I worked on every design front, including:</p>
+          <ul>
+            <li>Website Design, Product (strategy, prototyping, UX/UI) and Brand (art direction, icons, illustrations, and photography).</li>
+            <li>Now focusing specifically on the product, overseeing UX/UI and social media design.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-year">2020 – 2021</div>
+        <div class="exp-detail">
+          <div class="job-title">Graphic Designer</div>
+          <div class="company">Nova Cafe</div>
+          <p>As a Graphic Designer at Nova Cafe, I had the opportunity to create compelling visuals that truly captured the essence of the brand. Each design was a blend of creativity and strategy aimed at enhancing the customer's experience.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-year">2019 – 2020</div>
+        <div class="exp-detail">
+          <div class="job-title">Web and Graphic Designer</div>
+          <div class="company">BillonAble</div>
+          <p>As a Web and Graphic Designer at BillonAble, I created functional websites and impactful visual concepts. I collaborated with teams and clients, ensuring designs were user-friendly, responsive, and elevated the brand identity. My work spanned website layouts, user interfaces, digital graphics, advertisements, brochures, and more.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-year">2017 – 2018</div>
+        <div class="exp-detail">
+          <div class="job-title">Website Designer</div>
+          <div class="company">Sagatech</div>
+          <p>As a Web Designer at Sagatech, I developed responsive designs, created graphics, optimized websites for SEO, and collaborated with teams to improve user experience. This role enhanced my web design skills and understanding of industry trends.</p>
+        </div>
+      </div>
+
+      <hr class="divider"/>
+
+      <!-- EDUCATION -->
+      <div class="section-title">Education</div>
+
+      <div class="edu-item">
+        <div class="edu-year">2014 – 2015</div>
+        <div class="edu-detail">
+          <div class="degree">Graphic Design Art</div>
+          <div class="institution">Jagat Sing Palahi</div>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-year">2016 – 2017</div>
+        <div class="edu-detail">
+          <div class="degree">Web &amp; UI/UX Design</div>
+          <div class="institution">Creative-I Technologies</div>
+        </div>
+      </div>
+
+    </div><!-- /left -->
+
+    <!-- RIGHT COLUMN -->
+    <div class="right">
+
+      <!-- ABOUT ME -->
+      <div class="section-title">About Me</div>
+      <p class="about-text">
+        Hi there! My name is Amrit and I'm a designer with <strong>8+ years</strong> of experience in brand, web, and graphic design, as well as UI/UX design. I'm really passionate about understanding customers and how to make businesses successful by crafting products that people truly love.
+      </p>
+
+      <!-- SKILLS -->
+      <div class="section-title">Skills</div>
+
+      <div class="skills-grid">
+        <div class="skill-tag">UI/UX</div>
+        <div class="skill-tag">Figma</div>
+        <div class="skill-tag">AI / Branding</div>
+        <div class="skill-tag">Web Design</div>
+      </div>
+
+      <div class="skills-subtitle">Adobe Creative Cloud</div>
+      <div class="skills-sub-detail">(Photoshop, Illustrator, XD, InDesign)</div>
+
+      <br/><br/>
+
+      <!-- PERSONAL -->
+      <div class="section-title">Personal</div>
+
+      <div class="personal-grid">
+
+        <div class="personal-row">
+          <span class="personal-label">Teamwork</span>
+          <div class="dots">
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot half"></div>
+          </div>
+        </div>
+
+        <div class="personal-row">
+          <span class="personal-label">Ideas</span>
+          <div class="dots">
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot half"></div>
+            <div class="dot half"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+
+        <div class="personal-row">
+          <span class="personal-label">Knowledge</span>
+          <div class="dots">
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+
+        <div class="personal-row">
+          <span class="personal-label">Innovation</span>
+          <div class="dots">
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+
+      </div><!-- /personal-grid -->
+
+    </div><!-- /right -->
+
+  </div><!-- /body -->
+
+</div><!-- /page -->
+</body>
+</html>
